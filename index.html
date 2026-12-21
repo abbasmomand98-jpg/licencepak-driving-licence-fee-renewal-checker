@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LicencePak — Driving Licence Fee &amp; Renewal Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">L</span> LicencePak</div>
+  <p class="tagline">Rs 1,980 official. Expired: Rs 5,000 fine. — driving licence fee &amp; renewal checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — Haris Mehmood, 27, Lahore, whose car licence expired 14 months ago, is invented for this UX concept demo. Fees checked 21 Dec 2026 (Punjab DLIMS/Dastak; KP Traffic Police procedure page + Dastak — KP pages disagree, see the conflict note). General information, not legal advice. Unofficial concept, not affiliated with DLIMS, Dastak, or Punjab/KP Traffic Police.</p>
+</header>
+
+<nav class="tabs" aria-label="LicencePak sections">
+  <button id="tab-checker" class="tab-btn active" data-tab="checker">Checker</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Planner</button>
+  <button id="tab-compare" class="tab-btn" data-tab="compare">Compare</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <section class="card" id="section-checker">
+    <p class="eyebrow">CHECKER — OFFICIAL FEE, ITEMISED</p>
+    <h2>Rs 1,980 official. Expired: Rs 5,000 fine.</h2>
+    <p class="hint">December 2026 — winter fog, year-end trips, and millions driving on expired licences while agents sell shortcuts. Punjab car licence, 1 year, regular incl. test: Rs 1,980 (excl. learner). Sample: Haris Mehmood, 27, Lahore — car licence expired 14 months ago. Renew 1 year now: Rs 1,350 + Rs 3,375 late fine + Rs 480 courier = Rs 5,205. On time it was Rs 1,830. Waiting cost him Rs 3,375 extra — and driving expired risks a Rs 5,000 fine + 4 penalty points.</p>
+    <div class="verify-row">
+      <label>Province
+        <select id="lic-province">
+          <option value="punjab" selected>Punjab (DLIMS / Dastak)</option>
+          <option value="kp">Khyber Pakhtunkhwa (Dastak KP)</option>
+        </select>
+      </label>
+      <label>Category
+        <select id="lic-category">
+          <option value="bike">Motorcycle / bike</option>
+          <option value="car" selected>Car</option>
+          <option value="ltv">LTV (light transport)</option>
+        </select>
+      </label>
+      <label>New or renewal?
+        <select id="lic-kind">
+          <option value="new">New licence</option>
+          <option value="renewal" selected>Renewal</option>
+        </select>
+      </label>
+      <label>Years (Punjab 1-5)
+        <select id="lic-years">
+          <option value="1" selected>1 year</option>
+          <option value="2">2 years</option>
+          <option value="3">3 years</option>
+          <option value="4">4 years</option>
+          <option value="5">5 years</option>
+        </select>
+      </label>
+      <label>Months late (renewal)
+        <input id="lic-months-late" type="number" min="0" step="1" value="14">
+      </label>
+      <button id="lic-btn">Check the fee</button>
+    </div>
+    <div id="lic-result"></div>
+    <p id="lic-summary" class="hint"></p>
+    <div class="alert warn"><strong>NO GRACE PERIOD TO DRIVE</strong><p>An expired licence is no effective licence (Provincial Motor Vehicles Ordinance 1965, s.3). The 30 days people quote is only a fee rule. Punjab May 2026: no valid licence Rs 2,000 bike/rickshaw, Rs 5,000 car/larger, +4 penalty points, vehicle can be impounded. Sindh is reported far steeper (Rs 20,000 bike / Rs 25,000 car in Karachi — reported). On motorways, NHSO s.65: up to 6 months / Rs 1,000 / impound. General information, not legal advice.</p></div>
+  </section>
+
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">PLANNER — LEARNER TO CARD, STEP BY STEP</p>
+    <h2>Learner. Wait. Test. Card.</h2>
+    <p class="hint">The whole journey, with the days in it. Punjab learner Rs 500 online, valid 180 days, instant after PSID payment. KP learner Rs 1,000. Learner matures in 45 days in KP; guides report 42 days in Punjab (DLIMS does not publish it — reported, confirm on DLIMS).</p>
+    <div id="steps-list"></div>
+    <h3>Before-you-drive checklist — 7 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>HARIS MEHMOOD, 27, LAHORE — EXPIRED 14 MONTHS AGO (SAMPLE)</strong><p>Renewing his Punjab car licence for 1 year now costs Rs 5,205 (Rs 1,350 + Rs 3,375 late fine + Rs 480 courier). On time: Rs 1,830. The Rs 3,375 difference bought him nothing — and every expired trip risked a Rs 5,000 fine + 4 points. Renewal needs no test; verify by CNIC on DLIMS.</p></div>
+  </section>
+
+  <section class="card" id="section-compare" style="display:none">
+    <p class="eyebrow">COMPARE — PUNJAB vs KP TOTALS</p>
+    <h2>Same road. Different fee table.</h2>
+    <p class="hint">Punjab charges per year (1-5 years, + Rs 480 courier); KP sells a 5-year card. New Punjab car journey: Rs 2,480 for 1 year, Rs 7,880 for 5. New Punjab bike: Rs 1,480 / Rs 3,280. Fresh KP licence: Rs 3,650 all-in. KP renewal: Rs 2,500 within 1 month of expiry vs Rs 5,000 after 3 years — double.</p>
+    <div id="compare-list"></div>
+    <div class="alert warn"><strong>KP FEE PAGES DISAGREE — STATED HONESTLY</strong><p>An older KP fee-structure page lists lower figures (renewal Rs 1,000 / 1,500 / 3,000) than the Peshawar Traffic Police procedure page (renewal Rs 2,500 within 1 month, Rs 5,000 after 3 years; intermediate band not published). This demo uses the procedure-page figures as the main ones. Confirm in Dastak or at the branch — KP helpline 1915.</p></div>
+    <div class="alert ok"><strong>DUPLICATES + VERIFY</strong><p>Punjab duplicate: bike Rs 100, car Rs 150, plus courier. KP duplicate: Rs 2,000. Verify any Punjab licence by CNIC on DLIMS (dlims.punjab.gov.pk) — the real portal, not a lookalike asking for a CNIC scan.</p></div>
+  </section>
+
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · LICENCE QUIZ</p>
+    <h2>Spot the trap. Before you pay.</h2>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 means no agent, tout or fake site can fool you.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>The grounded facts, in one place</h3>
+    <div id="facts-strip"></div>
+    <div class="alert ok"><strong>RS 1,980 OFFICIAL. EXPIRED: RS 5,000 FINE.</strong><p>Pay by PSID on the real portal, take the test, renew before expiry, keep the right category for the vehicle. Four habits, no agent needed.</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>LicencePak is an unofficial UX concept by Muhammad Abbas Khan — not affiliated with DLIMS, Dastak, or Punjab/KP Traffic Police. Haris Mehmood is sample data. General information, not legal advice. Fees checked 21 Dec 2026; KP pages disagree (see Compare) — confirm in Dastak/at the branch, KP helpline 1915.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
