@@ -6,7 +6,7 @@ LicencePak is a driving licence fee and renewal checker for Pakistan. December 2
 
 **Live demo:** https://abbasmomand98-jpg.github.io/licencepak-driving-licence-fee-renewal-checker/
 **Code:** https://github.com/abbasmomand98-jpg/licencepak-driving-licence-fee-renewal-checker
-Behance case study: {{BEHANCE_URL}}
+Behance case study: https://www.behance.net/gallery/260254237/LicencePak-Driving-Licence-Fee-Checker-(UX-Concept)
 
 ## The sample story
 
